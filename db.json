@@ -1,0 +1,19 @@
+{
+  "parcours": [
+    {
+      "id": "e692",
+      "nomParcours": "d",
+      "anneeFormation": 1
+    },
+    {
+      "id": "cf1f",
+      "nomParcours": "dced",
+      "anneeFormation": 1
+    },
+    {
+      "id": "1873",
+      "nomParcours": "adnane",
+      "anneeFormation": 1
+    }
+  ]
+}
