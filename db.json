@@ -1,19 +1,20 @@
 {
   "parcours": [
     {
-      "id": "e692",
       "nomParcours": "d",
-      "anneeFormation": 1
+      "anneeFormation": 1,
+      "id": "e692"
     },
     {
-      "id": "cf1f",
-      "nomParcours": "dced",
+      "id": "fe21",
+      "nomParcours": "abdessamade",
       "anneeFormation": 1
-    },
+    }
+  ],
+  "ues": [
     {
-      "id": "1873",
-      "nomParcours": "adnane",
-      "anneeFormation": 1
+      "id": "0dcd",
+      "nomUes": "Algorithmique"
     }
   ]
 }
