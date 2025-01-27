@@ -1,79 +1,74 @@
-import { useEffect, useState } from "react"
-import { Modal, Input, InputSelect } from "../../../components"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { Input, InputSelect, Modal } from "../../../components"
 import { Parcours } from "../hooks/useParcoursProvider"
-
 export type PartialParcours = Omit<Parcours, "id"> | Parcours
 
 type Props = {
   isOpen: boolean
   onSubmit: (parcours: PartialParcours) => void
   onClose: () => void
-  id?: string
   initialValue?: PartialParcours
 }
+
+const schema = z.object({
+  nomParcours: z.string().min(1, { message: "Le nom du parcours est requis" }),
+  anneeFormation: z
+    .number()
+    .int()
+    .min(1, {
+      message: "Doit être premier ou deuxième année",
+    })
+    .max(2, {
+      message: "Doit être premier ou deuxième année",
+    }),
+})
 
 export const ParcoursModalForm: React.FC<Props> = ({
   isOpen,
   onClose,
   onSubmit,
-  id,
   initialValue,
 }) => {
-  const [form, setForm] = useState<PartialParcours>(
-    initialValue ?? { anneeFormation: 1, nomParcours: "" }
-  )
+  const { handleSubmit, control, reset } = useForm<PartialParcours>({
+    resolver: zodResolver(schema),
+    defaultValues: initialValue ?? { anneeFormation: 1, nomParcours: "" },
+  })
 
   useEffect(() => {
     if (initialValue) {
-      setForm(initialValue)
+      reset(initialValue)
     }
   }, [initialValue])
 
   return (
-		 <Modal
+    <Modal
       isOpen={isOpen}
       onClose={() => {
-        setForm({ anneeFormation: 1, nomParcours: "" })
         onClose()
       }}
     >
       <h2 className="text-xl font-bold mb-4">Ajouter un parcours</h2>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          onSubmit({
-            id,
-            nomParcours: form.nomParcours,
-            anneeFormation: form.anneeFormation,
-          })
-        }}
-      >
+      <form onSubmit={handleSubmit(onSubmit)}>
         <Input
-          id="name"
           label="Nom du parcours"
-          value={form.nomParcours}
-          onChange={(e) => {
-            setForm((prevForm) => ({
-              ...prevForm,
-              nomParcours: e.target.value,
-            }))
-          }}
+          control={control}
+          name="nomParcours"
+          type="string"
         />
+
         <InputSelect
-          id="year"
           label="Année"
           options={[
             { value: "1", label: "1ère année" },
             { value: "2", label: "2ème année" },
           ]}
-          value={form.anneeFormation}
-          onChange={(value) =>
-            setForm((prevForm) => ({
-              ...prevForm,
-              anneeFormation: parseInt(value),
-            }))
-          }
+          control={control}
+          name="anneeFormation"
         />
+
         <div className="flex justify-end mt-4">
           <button
             type="submit"

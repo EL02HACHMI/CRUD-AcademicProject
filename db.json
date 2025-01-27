@@ -1,14 +1,9 @@
 {
   "parcours": [
     {
-      "nomParcours": "d",
+      "nomParcours": "uui",
       "anneeFormation": 1,
-      "id": "e692"
-    },
-    {
-      "id": "fe21",
-      "nomParcours": "abdessamade",
-      "anneeFormation": 1
+      "id": "fe21"
     }
   ],
   "ues": [
@@ -16,5 +11,6 @@
       "id": "0dcd",
       "nomUes": "Algorithmique"
     }
-  ]
+  ],
+  "etudiants": []
 }

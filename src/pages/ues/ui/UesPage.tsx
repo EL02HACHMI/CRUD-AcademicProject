@@ -1,6 +1,7 @@
 import { Edit, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Table } from "../../../components/Table";
+
 import {
   type Ues,
   useCreateUes,
@@ -9,25 +10,25 @@ import {
   useDeleteUes,
 } from "../hooks";
 import { UesModalForm, PartialUes } from "./components/UesModalForm";
+import { Button } from "../../../components/Button";
+
 
 export const UesPage: React.FC = () => {
-  // État pour gérer l'ouverture et le mode de la modale (création ou édition)
   const [modalOpen, setModalOpen] = useState<{
-    create?: boolean; // Modale de création ouverte ?
-    edit?: boolean; // Modale d'édition ouverte ?
-    ues?: Ues; // Ues en cours d'édition
+    create?: boolean;
+    edit?: boolean;
+    ues?: Ues;
   }>({
-    create: false, // Initialement, aucune modale ouverte
-    edit: false, // Initialement, aucune modale ouverte
+    create: false,
+    edit: false,
   });
 
-  const { mutate: createUes } = useCreateUes(); // Mutation pour créer un ues
-  const { mutate: updateUes } = useUpdateUes(); // Mutation pour mettre à jour un ues
-  const { mutate: deleteUes } = useDeleteUes(); // Mutation pour supprimer un ues
+  const { mutate: createUes } = useCreateUes();
+  const { mutate: updateUes } = useUpdateUes();
+  const { mutate: deleteUes } = useDeleteUes();
 
-  const { data } = useListUes(); // Récupère la liste des ues
+  const { data } = useListUes();
 
-  // Fonction pour gérer la création d'un ues
   const handleCreate = (ues: PartialUes) => {
     createUes(
       {
@@ -35,13 +36,12 @@ export const UesPage: React.FC = () => {
       },
       {
         onSuccess: () => {
-          setModalOpen({}); // Ferme la modale après la création
+          setModalOpen({});
         },
       }
     );
   };
 
-  // Fonction pour gérer la mise à jour d'un ues
   const handleUpdate = (id: string, ues: PartialUes) => {
     updateUes(
       {
@@ -50,35 +50,31 @@ export const UesPage: React.FC = () => {
       },
       {
         onSuccess: () => {
-          setModalOpen({}); // Ferme la modale après la mise à jour
+          setModalOpen({});
         },
       }
     );
   };
 
-  // Fonction pour gérer la soumission du formulaire (création ou mise à jour)
   const handleSubmit = (ues: PartialUes) => {
     if (modalOpen.create) {
-      handleCreate(ues); // Si modale de création, crée le ues
+      handleCreate(ues);
     } else if (modalOpen.edit) {
-      handleUpdate(modalOpen.ues?.id!, ues); // Si modale d'édition, met à jour le ues
+      handleUpdate(modalOpen.ues?.id!, ues);
     }
   };
 
-  const handleDelete = (id: string) => {
-      deleteUes({id})
+    const handleDelete = (id: string) => {
+       deleteUes({id})
   };
 
   return (
     <>
       <div className="space-y-4">
         <div className="flex justify-end">
-          <button
-            onClick={() => setModalOpen({ create: true })} // Ouvre la modale de création
-            className="bg-gray-800 p-2 rounded-lg text-white"
-          >
+          <Button onClick={() => setModalOpen({ create: true })}>
             Ajouter un ues
-          </button>
+          </Button>
         </div>
         <Table
           data={data}
@@ -89,28 +85,26 @@ export const UesPage: React.FC = () => {
               label: "Actions",
               render: (ues) => (
                 <>
-                  <button onClick={() => setModalOpen({ edit: true, ues })}>
+                  <Button variant="ghost" size="icon" onClick={() => setModalOpen({ edit: true, ues })}>
                     <Edit />
-                  </button>
-                  <button onClick={() => handleDelete(ues.id)}>
+                  </Button>
+                    <Button variant="ghost" size="icon" onClick={() => handleDelete(ues.id)}>
                     <Trash2 />
-                  </button>
+                  </Button>
                 </>
               ),
             },
           ]}
         />
       </div>
-      {/* Composant modal pour le formulaire de création et de mise à jour */}
       <UesModalForm
-        id={modalOpen.ues?.id} // ID du ues en cours d'édition
-        isOpen={modalOpen.edit ?? modalOpen.create ?? false} // Détermine si la modale est ouverte
-        onClose={() => setModalOpen({})} // Fonction pour fermer la modale
-        onSubmit={handleSubmit} // Fonction pour gérer la soumission du formulaire
-        initialValue={modalOpen.ues} // Valeur initiale du formulaire (pour la modale d'édition)
+        id={modalOpen.ues?.id}
+        isOpen={modalOpen.edit ?? modalOpen.create ?? false}
+        onClose={() => setModalOpen({})}
+        onSubmit={handleSubmit}
+        initialValue={modalOpen.ues}
       />
     </>
   );
 };
-
 export default UesPage;

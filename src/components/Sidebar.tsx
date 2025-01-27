@@ -20,6 +20,11 @@ export const Sidebar: React.FC = () => {
             Ues
           </Link>
         </li>
+        <li className="p-2 hover:bg-gray-700">
+          <Link to="/etudiants" className="block">
+          Etudiants
+          </Link>
+        </li>
       </ul>
     </div>
   )
