@@ -10,7 +10,19 @@
     {
       "id": "0dcd",
       "nomUes": "Algorithmique"
+    },
+    {
+      "id": "b082",
+      "nomUes": "d"
     }
   ],
-  "etudiants": []
+  "etudiants": [
+    {
+      "id": "ff2f",
+      "nom": "EL HACHMI",
+      "prenom": "Abdessamade",
+      "email": "abdessamadeelhachmi@gmail.com",
+      "dateNaissance": "2002-06-19"
+    }
+  ]
 }

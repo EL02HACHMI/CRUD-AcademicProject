@@ -47,7 +47,7 @@ export const EtudiantModalForm: React.FC<Props> = ({
          <Input label="Email" control={control} name="email" type="email" />
           <Input label="Date de naissance" control={control} name="dateNaissance" type="date" />
         <div className="flex justify-end mt-4">
-          <button type="submit" className="bg-blue-500 p-2 rounded-lg text-white">
+          <button type="submit" className="bg-green-500 p-2 rounded-lg text-white">
             Enregistrer
           </button>
         </div>

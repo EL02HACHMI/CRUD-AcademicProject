@@ -27,18 +27,18 @@ export const EtudiantsPage: React.FC = () => {
   const { data } = useListEtudiants();
 
     const handleCreate = (etudiant: PartialEtudiant) => {
-        createEtudiant(etudiant, {
+        createEtudiant(etudiant as Omit<Etudiant, "id">, {
             onSuccess: () => {
                 setModalOpen({});
             },
         });
     };
-    const handleUpdate = (id: string, etudiant: PartialEtudiant) => {
+     const handleUpdate = (id: string, etudiant: PartialEtudiant) => {
         updateEtudiant(
             {
-                id,
-                ...etudiant,
-            },
+                id:id,
+                ...(etudiant as Omit<Etudiant, "id">),
+            } as Etudiant,
             {
                 onSuccess: () => {
                     setModalOpen({});
