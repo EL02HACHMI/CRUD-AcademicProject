@@ -1,65 +1,70 @@
-import { Edit, Trash2 } from "lucide-react";
-import { useState } from "react";
-import { Table } from "../../../components/Table";
+import { Edit, Trash2 } from "lucide-react"
+import { useState, useEffect } from "react"
+import { Table } from "../../../components/Table"
 import {
   type Etudiant,
   useCreateEtudiant,
   useListEtudiants,
   useUpdateEtudiant,
   useDeleteEtudiant,
-} from "../hooks/useEtudiantsProvider";
-import { EtudiantModalForm, PartialEtudiant } from "../components/EtudiantModalForm";
-import { Button } from "../../../components/Button";
+} from "../hooks/useEtudiantsProvider"
+import {
+  EtudiantModalForm,
+  PartialEtudiant,
+} from "../components/EtudiantModalForm"
+import { Button } from "../../../components/Button"
 
 export const EtudiantsPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState<{
-    create?: boolean;
-    edit?: boolean;
-    etudiant?: Etudiant;
+    create?: boolean
+    edit?: boolean
+    etudiant?: Etudiant
   }>({
     create: false,
     edit: false,
-  });
+  })
 
-  const { mutate: createEtudiant } = useCreateEtudiant();
-  const { mutate: updateEtudiant } = useUpdateEtudiant();
-    const { mutate: deleteEtudiant } = useDeleteEtudiant();
-  const { data } = useListEtudiants();
+  useEffect(() => {
+    setModalOpen({ create: true })
+  }, [])
 
-    const handleCreate = (etudiant: PartialEtudiant) => {
-        createEtudiant(etudiant as Omit<Etudiant, "id">, {
-            onSuccess: () => {
-                setModalOpen({});
-            },
-        });
-    };
-     const handleUpdate = (id: string, etudiant: PartialEtudiant) => {
-        updateEtudiant(
-            {
-                id:id,
-                ...(etudiant as Omit<Etudiant, "id">),
-            } as Etudiant,
-            {
-                onSuccess: () => {
-                    setModalOpen({});
-                },
-            }
-        );
-    };
+  const { mutate: createEtudiant } = useCreateEtudiant()
+  const { mutate: updateEtudiant } = useUpdateEtudiant()
+  const { mutate: deleteEtudiant } = useDeleteEtudiant()
+  const { data } = useListEtudiants()
 
-    const handleDelete = (id: string) => {
-        deleteEtudiant({id})
-    };
+  const handleCreate = (etudiant: PartialEtudiant) => {
+    createEtudiant(etudiant as Omit<Etudiant, "id">, {
+      onSuccess: () => {
+        setModalOpen({})
+      },
+    })
+  }
+  const handleUpdate = (id: string, etudiant: PartialEtudiant) => {
+    updateEtudiant(
+      {
+        id,
+        ...(etudiant as Omit<Etudiant, "id">),
+      } as Etudiant,
+      {
+        onSuccess: () => {
+          setModalOpen({})
+        },
+      }
+    )
+  }
 
+  const handleDelete = (id: string) => {
+    deleteEtudiant({ id })
+  }
 
   const handleSubmit = (etudiant: PartialEtudiant) => {
     if (modalOpen.create) {
-      handleCreate(etudiant);
+      handleCreate(etudiant)
     } else if (modalOpen.edit) {
-      handleUpdate(modalOpen.etudiant?.id!, etudiant);
+      handleUpdate(modalOpen.etudiant?.id!, etudiant)
     }
-  };
-
+  }
 
   return (
     <>
@@ -75,16 +80,24 @@ export const EtudiantsPage: React.FC = () => {
             { key: "nom", label: "Nom" },
             { key: "prenom", label: "Prenom" },
             { key: "email", label: "Email" },
-             { key: "dateNaissance", label: "Date de naissance" },
+            { key: "dateNaissance", label: "Date de naissance" },
             {
               key: "actions",
               label: "Actions",
               render: (etudiant) => (
                 <>
-                 <Button variant="ghost" size="icon" onClick={() => setModalOpen({ edit: true, etudiant })}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setModalOpen({ edit: true, etudiant })}
+                  >
                     <Edit />
                   </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(etudiant.id)}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleDelete(etudiant.id)}
+                  >
                     <Trash2 />
                   </Button>
                 </>
@@ -94,12 +107,12 @@ export const EtudiantsPage: React.FC = () => {
         />
       </div>
       <EtudiantModalForm
-          isOpen={modalOpen.edit ?? modalOpen.create ?? false}
+        isOpen={modalOpen.edit ?? modalOpen.create ?? false}
         onClose={() => setModalOpen({})}
         onSubmit={handleSubmit}
         initialValue={modalOpen.etudiant}
       />
     </>
-  );
-};
-export default EtudiantsPage;
+  )
+}
+export default EtudiantsPage

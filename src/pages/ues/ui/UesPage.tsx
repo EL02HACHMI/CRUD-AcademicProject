@@ -1,72 +1,69 @@
-import { Edit, Trash2 } from "lucide-react";
-import { useState } from "react";
-import { Table } from "../../../components/Table";
-
+import { Edit, Trash2 } from "lucide-react"
+import { useState, useEffect } from "react"
+import { Table } from "../../../components/Table"
 import {
   type Ues,
   useCreateUes,
   useListUes,
   useUpdateUes,
   useDeleteUes,
-} from "../hooks";
-import { UesModalForm, PartialUes } from "./components/UesModalForm";
-import { Button } from "../../../components/Button";
-
+} from "../hooks"
+import { UesModalForm, PartialUes } from "./components/UesModalForm"
+import { Button } from "../../../components/Button"
 
 export const UesPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState<{
-    create?: boolean;
-    edit?: boolean;
-    ues?: Ues;
+    create?: boolean
+    edit?: boolean
+    ues?: Ues
   }>({
     create: false,
     edit: false,
-  });
+  })
 
-  const { mutate: createUes } = useCreateUes();
-  const { mutate: updateUes } = useUpdateUes();
-  const { mutate: deleteUes } = useDeleteUes();
+  useEffect(() => {
+    setModalOpen({ create: true })
+  }, [])
 
-  const { data } = useListUes();
+  const { mutate: createUes } = useCreateUes()
+  const { mutate: updateUes } = useUpdateUes()
+  const { mutate: deleteUes } = useDeleteUes()
+
+  const { data } = useListUes()
 
   const handleCreate = (ues: PartialUes) => {
-    createUes(
-      {
-        nomUes: ues.nomUes,
+    createUes(ues as Omit<Ues, "id">, {
+      onSuccess: () => {
+        setModalOpen({})
       },
-      {
-        onSuccess: () => {
-          setModalOpen({});
-        },
-      }
-    );
-  };
+    })
+  }
 
   const handleUpdate = (id: string, ues: PartialUes) => {
     updateUes(
       {
-        id: id,
-        nomUes: ues.nomUes,
-      },
+        id,
+        ...ues,
+      } as Ues,
       {
         onSuccess: () => {
-          setModalOpen({});
+          setModalOpen({})
         },
       }
-    );
-  };
+    )
+  }
+
+  const handleDelete = (id: string) => {
+    deleteUes({ id })
+  }
 
   const handleSubmit = (ues: PartialUes) => {
     if (modalOpen.create) {
-      handleCreate(ues);
+      handleCreate(ues)
     } else if (modalOpen.edit) {
-      handleUpdate(modalOpen.ues?.id!, ues);
+      handleUpdate(modalOpen.ues?.id!, ues)
     }
-  };
-
-    const handleDelete = (id: string) => {
-       deleteUes({id})
-  };
+  }
 
   return (
     <>
@@ -85,10 +82,18 @@ export const UesPage: React.FC = () => {
               label: "Actions",
               render: (ues) => (
                 <>
-                  <Button variant="ghost" size="icon" onClick={() => setModalOpen({ edit: true, ues })}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setModalOpen({ edit: true, ues })}
+                  >
                     <Edit />
                   </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(ues.id)}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleDelete(ues.id)}
+                  >
                     <Trash2 />
                   </Button>
                 </>
@@ -98,13 +103,12 @@ export const UesPage: React.FC = () => {
         />
       </div>
       <UesModalForm
-        id={modalOpen.ues?.id}
         isOpen={modalOpen.edit ?? modalOpen.create ?? false}
         onClose={() => setModalOpen({})}
         onSubmit={handleSubmit}
         initialValue={modalOpen.ues}
       />
     </>
-  );
-};
-export default UesPage;
+  )
+}
+export default UesPage

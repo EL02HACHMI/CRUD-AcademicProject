@@ -1,18 +1,18 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "http://localhost:3000"
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export type Ues = {
-  id: string;
-  nomUes: string;
-};
+  id: string
+  nomUes: string
+}
 
 export const useCreateUes = () => {
   type Input = {
-    nomUes: string;
-  };
+    nomUes: string
+  }
 
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
 
   const createUes = async ({ nomUes }: Input): Promise<Ues> => {
     const response = await fetch(`${API_URL}/ues`, {
@@ -21,64 +21,64 @@ export const useCreateUes = () => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ nomUes }),
-    });
+    })
 
     if (!response.ok) {
-      throw new Error("Failed to create ues");
+      throw new Error("Failed to create ues")
     }
 
-    return response.json();
-  };
+    return response.json()
+  }
 
   return useMutation<Ues, Error, Input>({
     mutationFn: createUes,
     onMutate: async (newUes) => {
       await queryClient.cancelQueries({
         queryKey: ["ues"],
-      });
+      })
 
-      const previousUes = queryClient.getQueryData<Ues[]>(["ues"]);
+      const previousUes = queryClient.getQueryData<Ues[]>(["ues"])
 
       const optimisticUes = {
         id: Date.now().toString(),
         ...newUes,
-      };
+      }
       queryClient.setQueryData<Ues[]>(["ues"], (old) => {
-        return [...(old || []), optimisticUes];
-      });
+        return [...(old || []), optimisticUes]
+      })
 
-      return { previousUes };
+      return { previousUes }
     },
     onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["ues"] });
-      }
-  });
-};
+      queryClient.invalidateQueries({ queryKey: ["ues"] })
+    },
+  })
+}
 
 export const useListUes = () => {
   const fetchUes = async (): Promise<Ues[]> => {
-    const response = await fetch(`${API_URL}/ues`);
+    const response = await fetch(`${API_URL}/ues`)
 
     if (!response.ok) {
-      throw new Error("Failed to fetch ues");
+      throw new Error("Failed to fetch ues")
     }
 
-    return response.json();
-  };
+    return response.json()
+  }
 
   return useQuery<Ues[], Error>({
     queryKey: ["ues"],
     queryFn: fetchUes,
-  });
-};
+  })
+}
 
 export const useUpdateUes = () => {
   type Input = {
-    id: string;
-    nomUes?: string;
-  };
+    id: string
+    nomUes?: string
+  }
 
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
 
   const updateUes = async ({ id, nomUes }: Input): Promise<Ues> => {
     const response = await fetch(`${API_URL}/ues/${id}`, {
@@ -87,63 +87,63 @@ export const useUpdateUes = () => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ nomUes }),
-    });
+    })
 
     if (!response.ok) {
-      throw new Error("Failed to update ues");
+      throw new Error("Failed to update ues")
     }
 
-    return response.json();
-  };
+    return response.json()
+  }
 
   return useMutation<Ues, Error, Input>({
     mutationFn: updateUes,
     onMutate: async (updatedUes) => {
-      const previousUes = queryClient.getQueryData<Ues[]>(["ues"]);
+      const previousUes = queryClient.getQueryData<Ues[]>(["ues"])
 
       queryClient.setQueryData<Ues[]>(["ues"], (old) => {
         return (old || []).map((ues) =>
           ues.id === updatedUes.id ? { ...ues, ...updatedUes } : ues
-        );
-      });
+        )
+      })
 
-      return { previousUes };
+      return { previousUes }
     },
     onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["ues"] });
-      }
-  });
-};
+      queryClient.invalidateQueries({ queryKey: ["ues"] })
+    },
+  })
+}
 
 export const useDeleteUes = () => {
   type Input = {
-    id: string;
-  };
+    id: string
+  }
 
   const deleteUes = async ({ id }: Input): Promise<{ id: string }> => {
     const response = await fetch(`${API_URL}/ues/${id}`, {
       method: "DELETE",
-    });
+    })
 
     if (!response.ok) {
-      throw new Error("Failed to delete ues");
+      throw new Error("Failed to delete ues")
     }
 
-    return { id };
-  };
+    return { id }
+  }
 
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
 
   return useMutation<{ id: string }, Error, Input>({
     mutationFn: deleteUes,
     onMutate: ({ id }) => {
       queryClient.setQueryData<Ues[]>(["ues"], (old) => {
-        if (!old) return [];
-        return old.filter((p) => p.id !== id);
-      });
+        if (!old) return []
+        return old.filter((p) => p.id !== id)
+      })
     },
     onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["ues"] });
-      }
-  });
-};
+      queryClient.invalidateQueries({ queryKey: ["ues"] })
+    },
+  })
+}

@@ -2,9 +2,17 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { Input, InputSelect, Modal } from "../../../components"
+import {
+  Input,
+  InputSelect,
+  Modal,
+  ModalTitle,
+  ModalFooter,
+  Button,
+} from "../../../components"
 import { Parcours } from "../hooks/useParcoursProvider"
-export type PartialParcours = Omit<Parcours, "id"> | Parcours
+
+export type PartialParcours = Partial<Omit<Parcours, "id">> | Parcours
 
 type Props = {
   isOpen: boolean
@@ -34,23 +42,20 @@ export const ParcoursModalForm: React.FC<Props> = ({
 }) => {
   const { handleSubmit, control, reset } = useForm<PartialParcours>({
     resolver: zodResolver(schema),
-    defaultValues: initialValue ?? { anneeFormation: 1, nomParcours: "" },
+    defaultValues: { anneeFormation: 1, nomParcours: "" },
   })
 
   useEffect(() => {
     if (initialValue) {
       reset(initialValue)
+    } else {
+      reset({ anneeFormation: 1, nomParcours: "" })
     }
-  }, [initialValue])
+  }, [initialValue, reset, isOpen])
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={() => {
-        onClose()
-      }}
-    >
-      <h2 className="text-xl font-bold mb-4">Ajouter un parcours</h2>
+    <Modal isOpen={isOpen} onClose={onClose}>
+      <ModalTitle>Ajouter un parcours</ModalTitle>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Input
           label="Nom du parcours"
@@ -68,15 +73,9 @@ export const ParcoursModalForm: React.FC<Props> = ({
           control={control}
           name="anneeFormation"
         />
-
-        <div className="flex justify-end mt-4">
-          <button
-            type="submit"
-            className="bg-blue-500 p-2 rounded-lg text-white"
-          >
-            Enregistrer
-          </button>
-        </div>
+        <ModalFooter>
+          <Button type="submit">Enregistrer</Button>
+        </ModalFooter>
       </form>
     </Modal>
   )

@@ -1,19 +1,20 @@
 {
   "parcours": [
     {
-      "nomParcours": "uui",
-      "anneeFormation": 1,
-      "id": "fe21"
+      "id": "c19b",
+      "nomParcours": "ann",
+      "anneeFormation": 1
+    },
+    {
+      "id": "da98",
+      "nomParcours": "igiygf",
+      "anneeFormation": 1
     }
   ],
   "ues": [
     {
-      "id": "0dcd",
-      "nomUes": "Algorithmique"
-    },
-    {
-      "id": "b082",
-      "nomUes": "d"
+      "id": "c7f4",
+      "nomUes": "dqzdzqdzqdqz"
     }
   ],
   "etudiants": [
@@ -23,6 +24,13 @@
       "prenom": "Abdessamade",
       "email": "abdessamadeelhachmi@gmail.com",
       "dateNaissance": "2002-06-19"
+    },
+    {
+      "id": "6edb",
+      "nom": "moi",
+      "prenom": "dqzdqz",
+      "email": "mail@mail.com",
+      "dateNaissance": "2025-01-23"
     }
   ]
 }

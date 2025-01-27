@@ -1,1 +1,1 @@
-export * from "./ui/Parcours";
+export * from "./ui/ParcoursPage";

@@ -1,5 +1,11 @@
-// Fichier: components/index.ts
-export * from './Input'
-export * from './Modal'
-export * from './InputSelect'
-export * from './Button'
+export * from './Input';
+export * from './InputSelect';
+export * from './Modal';
+export * from './Sidebar';
+export * from './Table';
+// export * from './GenericTable';
+export * from './Button';
+// export * from './modalV2/Modal';
+export * from './modalV2/ModalTitle';
+export * from './modalV2/ModalDescription';
+export * from './modalV2/ModalFooter';

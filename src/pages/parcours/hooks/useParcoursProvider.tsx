@@ -1,6 +1,6 @@
-const API_URL = "http://localhost:3000"
-
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+
+const API_URL = "http://localhost:3000"
 
 export type Parcours = {
   id: string
@@ -9,23 +9,17 @@ export type Parcours = {
 }
 
 export const useCreateParcours = () => {
-  type Input = {
-    nomParcours: string
-    anneeFormation: number
-  }
+  type Input = Omit<Parcours, "id">
 
   const queryClient = useQueryClient()
 
-  const createParcours = async ({
-    nomParcours,
-    anneeFormation,
-  }: Input): Promise<Parcours> => {
+  const createParcours = async (parcours: Input): Promise<Parcours> => {
     const response = await fetch(`${API_URL}/parcours`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ nomParcours, anneeFormation }),
+      body: JSON.stringify(parcours),
     })
 
     if (!response.ok) {
@@ -38,9 +32,7 @@ export const useCreateParcours = () => {
   return useMutation<Parcours, Error, Input>({
     mutationFn: createParcours,
     onMutate: async (newParcours) => {
-      await queryClient.cancelQueries({
-        queryKey: ["parcours"],
-      })
+      await queryClient.cancelQueries({ queryKey: ["parcours"] })
 
       const previousParcours = queryClient.getQueryData<Parcours[]>([
         "parcours",
@@ -55,6 +47,9 @@ export const useCreateParcours = () => {
       })
 
       return { previousParcours }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["parcours"] })
     },
   })
 }
@@ -77,25 +72,17 @@ export const useListParcours = () => {
 }
 
 export const useUpdateParcours = () => {
-  type Input = {
-    id: string
-    nomParcours?: string
-    anneeFormation: number
-  }
+  type Input = Parcours
 
   const queryClient = useQueryClient()
 
-  const updateParcours = async ({
-    id,
-    nomParcours,
-    anneeFormation,
-  }: Input): Promise<Parcours> => {
-    const response = await fetch(`${API_URL}/parcours/${id}`, {
+  const updateParcours = async (parcours: Input): Promise<Parcours> => {
+    const response = await fetch(`${API_URL}/parcours/${parcours.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ nomParcours, anneeFormation }),
+      body: JSON.stringify(parcours),
     })
 
     if (!response.ok) {
@@ -119,8 +106,10 @@ export const useUpdateParcours = () => {
             : parcours
         )
       })
-
       return { previousParcours }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["parcours"] })
     },
   })
 }
@@ -151,6 +140,9 @@ export const useDeleteParcours = () => {
         if (!old) return []
         return old.filter((p) => p.id !== id)
       })
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["parcours"] })
     },
   })
 }

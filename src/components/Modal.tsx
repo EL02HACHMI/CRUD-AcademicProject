@@ -1,3 +1,6 @@
+/**
+ * @deprecated Use ModalV2 instead
+ */
 import { useEffect, useRef } from "react"
 
 type Props = {
@@ -48,7 +51,7 @@ export const Modal: React.FC<Props> = ({ isOpen, onClose, children }) => {
           onClick={onClose}
           className="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-2xl"
         >
-          &times;
+          ×
         </button>
         {children}
       </div>
